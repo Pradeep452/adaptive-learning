@@ -72,10 +72,10 @@ def main():
             difficulty=current_diff,
         )
 
-        # Update difficulty for next question
+      
         engine.update_difficulty()
 
-    # End-of-session summary
+  
     print("\n=== Session Summary ===")
     print(tracker.summary())
     print("\nSuggested starting level next time:",
