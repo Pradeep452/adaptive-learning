@@ -4,14 +4,7 @@ import statistics
 
 class PerformanceTracker:
     def __init__(self):
-        # Each record: {
-        #   "question": str,
-        #   "user_answer": float,
-        #   "correct_answer": float,
-        #   "correct": bool,
-        #   "time_taken": float,
-        #   "difficulty": str
-        # }
+       
         self.records: List[Dict] = []
 
     def log_attempt(
@@ -47,7 +40,6 @@ class PerformanceTracker:
         return statistics.mean(times)
 
     def recent_performance(self, n: int = 3):
-        """Return accuracy and avg time over last n attempts."""
         if not self.records:
             return 0.0, 0.0
         subset = self.records[-n:]
@@ -65,7 +57,6 @@ class PerformanceTracker:
         accuracy_pct = self.overall_accuracy() * 100
         avg_time = self.average_time()
 
-        # Optional: per-difficulty breakdown
         per_diff = {}
         for r in self.records:
             d = r["difficulty"]
